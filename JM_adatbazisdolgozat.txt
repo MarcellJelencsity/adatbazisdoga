@@ -1,0 +1,63 @@
+-- 1. Feladat:
+SELECT DISTINCT telepules
+FROM diakok
+WHERE telepules LIKE '%Suranyban%';
+
+-- 2. Feladat:
+SELECT terem, tanar, datum
+FROM orak
+WHERE terem = 'nyilt';
+
+-- 3. Feladat:
+SELECT datum, terem, orasorszam
+FROM orak
+WHERE targy = 'angol'
+ORDER BY datum, orasorszam;
+
+-- 4. Feladat:
+SELECT telepules, COUNT(*) AS letszam
+FROM diakok
+GROUP BY telepules
+HAVING COUNT(*) > 5;
+
+-- 5. Feladat:
+SELECT d.telepules, COUNT(*) AS diakok_szama
+FROM diakok d
+GROUP BY d.telepules
+ORDER BY diakok_szama DESC;
+
+-- 6. Feladat:
+SELECT DISTINCT tanar
+FROM orak
+ORDER BY tanar;
+
+-- 7. Feladat:
+SELECT d.nev, d.email, d.telefon
+FROM diakok d
+JOIN kapcsolo k ON d.id = k.diakid
+JOIN orak o ON k.oraid = o.id
+WHERE o.tanar = 'Angol Anna'
+  AND o.datum = '2028. 11. 10.';
+
+-- 8. Feladat:
+SELECT nev
+FROM diakok
+WHERE telepules = (
+    SELECT telepules
+    FROM diakok
+    WHERE nev = 'Majer Melinda'
+)
+AND nev <> 'Majer Melinda';
+
+-- 9.Feladat:
+SELECT 
+    o.datum,
+    o.orasorszam,
+    o.targy,
+    o.tanar,
+    (o.ferohely - COUNT(k.id)) AS szabad
+FROM orak o
+LEFT JOIN kapcsolo k ON o.id = k.oraid
+GROUP BY o.id, o.datum, o.orasorszam, o.targy, o.tanar, o.ferohely
+HAVING (o.ferohely - COUNT(k.id)) > 0
+ORDER BY szabad DESC;
